@@ -11,7 +11,7 @@ At **Machani Robotics**, I own the speech-to-speech pipeline of a social robot, 
 
 ## Selected work
 
-### [Setu](https://github.com/Pannagaperumal/setu): LLM gateway
+<a href="https://github.com/Pannagaperumal/setu"><img src="setu.svg" width="100%" alt="Setu: LLM gateway. 8,979 replies, each billed once."></a>
 
 Sits between apps and AI providers, with failover, streaming and per-user budgets. A CI test kills a provider, PostgreSQL, NATS, Redis and a gateway under load.
 
@@ -26,7 +26,9 @@ Sits between apps and AI providers, with failover, streaming and per-user budget
 [Full video with sound](https://github.com/Pannagaperumal/setu/blob/main/docs/launch.mp4)
 </details>
 
-### [Suraksha](https://github.com/Pannagaperumal/Suraksha): trust layer for AI agents
+<br>
+
+<a href="https://github.com/Pannagaperumal/Suraksha"><img src="suraksha.svg" width="100%" alt="Suraksha: Trust layer for AI agents. 17 ms for a typical check."></a>
 
 Checks what an AI agent wants to do, then allows it, blocks it or asks a person. If the API, database or policy engine is down, the action doesn't run.
 
@@ -41,7 +43,9 @@ Checks what an AI agent wants to do, then allows it, blocks it or asks a person.
 [Full video with sound](https://github.com/Pannagaperumal/Suraksha/blob/main/docs/launch.mp4)
 </details>
 
-### [Moxy](https://github.com/Pannagaperumal/moxy): scripting language for Go
+<br>
+
+<a href="https://github.com/Pannagaperumal/moxy"><img src="moxy.svg" width="100%" alt="Moxy: Scripting language for Go. 2 to 7x faster than tree-walking."></a>
 
 Lets Go programs change their rules without a rebuild. The lexer, parser, compiler and bytecode VM are written by hand.
 
@@ -55,6 +59,8 @@ Lets Go programs change their rules without a rebuild. The lexer, parser, compil
 
 [Full video with sound](https://github.com/Pannagaperumal/moxy/blob/master/docs/launch.mp4)
 </details>
+
+<br>
 
 **Also built:** [Daksha](https://github.com/Pannagaperumal/Daksha-dev), a private document assistant that runs its AI models on your own computer. It can send its chat through Setu, and Setu can ask Suraksha who may use which model.
 
