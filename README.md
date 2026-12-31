@@ -11,42 +11,28 @@ At **Machani Robotics**, I own the speech-to-speech pipeline of a social robot, 
 
 ## Selected work
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Pannagaperumal/setu"><img src="https://raw.githubusercontent.com/Pannagaperumal/setu/main/docs/launch.gif" alt="Short preview of Setu: LLM gateway" width="100%"></a>
-<h3><a href="https://github.com/Pannagaperumal/setu">Setu: LLM gateway</a></h3>
-<p>Sits between apps and AI providers, with failover, streaming and budgets that hold.</p>
-<p><b>When it breaks:</b> a CI test kills a provider, PostgreSQL, NATS, Redis and a gateway under load. <a href="https://github.com/Pannagaperumal/setu#results">8,979 replies completed, each billed once</a>.</p>
-<p><code>Go</code> <code>PostgreSQL</code> <code>Redis</code> <code>NATS</code></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Pannagaperumal/Suraksha"><img src="https://raw.githubusercontent.com/Pannagaperumal/Suraksha/main/docs/launch.gif" alt="Short preview of Suraksha: trust layer for AI agents" width="100%"></a>
-<h3><a href="https://github.com/Pannagaperumal/Suraksha">Suraksha: trust layer for AI agents</a></h3>
-<p>Allows an action, blocks it or asks a person, in <a href="https://github.com/Pannagaperumal/Suraksha#speed">17 ms p50 and 34 ms p99</a>.</p>
-<p><b>When it breaks:</b> it fails closed. If the API, database or policy engine is down, the action doesn't run.</p>
-<p><code>Python</code> <code>FastAPI</code> <code>PostgreSQL</code> <code>OPA</code></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Pannagaperumal/moxy"><img src="https://raw.githubusercontent.com/Pannagaperumal/moxy/master/docs/launch.gif" alt="Short preview of Moxy: scripting language for Go" width="100%"></a>
-<h3><a href="https://github.com/Pannagaperumal/moxy">Moxy: scripting language for Go</a></h3>
-<p>Hand-written lexer, parser, compiler and bytecode VM, <a href="https://github.com/Pannagaperumal/moxy#speed">2 to 7 times faster</a> than its tree-walking interpreter.</p>
-<p><b>When it breaks:</b> a time limit stops a script that never ends, and the host program keeps running.</p>
-<p><code>Go</code> <code>standard library only</code></p>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Pannagaperumal/Daksha-dev"><img src="https://raw.githubusercontent.com/Pannagaperumal/Daksha-dev/master/docs/launch.gif" alt="Short preview of Daksha: private document assistant" width="100%"></a>
-<h3><a href="https://github.com/Pannagaperumal/Daksha-dev">Daksha: private document assistant</a></h3>
-<p>Answers from PDFs, images and web pages, with sources, using AI models on your own computer.</p>
-<p><b>When it breaks:</b> a health panel shows which service is down.</p>
-<p><code>TypeScript</code> <code>Django</code> <code>llama.cpp</code></p>
-</td>
-</tr>
-</table>
+### [Setu](https://github.com/Pannagaperumal/setu): LLM gateway
 
-They also work together: Daksha can send its chat through Setu, and Setu can ask Suraksha who may use which model. Each one runs on its own too.
+Sits between apps and AI providers, with failover, streaming and per-user budgets. A CI test kills a provider, PostgreSQL, NATS, Redis and a gateway under load.
+
+**Result:** [8,979 replies completed in one run, each billed exactly once](https://github.com/Pannagaperumal/setu#results)<br>
+**Built with:** Go, PostgreSQL, Redis, NATS JetStream
+
+### [Suraksha](https://github.com/Pannagaperumal/Suraksha): trust layer for AI agents
+
+Checks what an AI agent wants to do, then allows it, blocks it or asks a person. If the API, database or policy engine is down, the action doesn't run.
+
+**Result:** [17 ms p50 and 34 ms p99 per check](https://github.com/Pannagaperumal/Suraksha#speed)<br>
+**Built with:** Python, FastAPI, PostgreSQL, OPA
+
+### [Moxy](https://github.com/Pannagaperumal/moxy): scripting language for Go
+
+Lets Go programs change their rules without a rebuild. The lexer, parser, compiler and bytecode VM are written by hand.
+
+**Result:** [the VM runs 2 to 7 times faster than its tree-walking interpreter](https://github.com/Pannagaperumal/moxy#speed)<br>
+**Built with:** Go, standard library only
+
+**Also built:** [Daksha](https://github.com/Pannagaperumal/Daksha-dev), a private document assistant that runs its AI models on your own computer. It can send its chat through Setu, and Setu can ask Suraksha who may use which model.
 
 ## How I work
 

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-label="Pannaga PS, backend engineer. I build systems that expect to fail, and keep running anyway. Animation: provider A goes down and Setu sends the requests to provider B.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-label="Pannaga PS, backend engineer. I build systems that expect to fail, and keep running anyway. Animation: services of a robot share an event bus. The sensors go offline, the others keep running, and the sensors reconnect.">
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; fill: #8b95a5; font-size: 15px }
     .name { font: 800 60px -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #e6edf3; letter-spacing: -1.5px }
@@ -8,12 +8,14 @@
     .mid { text-anchor: middle; fill: #e6edf3 }
     .wire { fill: none; stroke: #2b3646; stroke-width: 2 }
     .dot { fill: #4ade80 }
-    .a, .b, .down, .up { animation: 9s linear infinite }
-    .a { animation-name: a } .b { animation-name: b; opacity: 0 }
-    .down { animation-name: b; opacity: 0 } .up { animation-name: a }
-    @keyframes a { 0%, 36% { opacity: 1 } 38%, 94% { opacity: 0 } 97%, 100% { opacity: 1 } }
-    @keyframes b { 0%, 36% { opacity: 0 } 38%, 94% { opacity: 1 } 97%, 100% { opacity: 0 } }
-    @media (prefers-reduced-motion: reduce) { .move { display: none } .a, .b, .down, .up { animation: none } .up { opacity: 0 } .down, .b { opacity: 1 } }
+    .up, .off, .back { animation: 10s linear infinite }
+    .up { animation-name: up } .off { animation-name: off; opacity: 0 } .back { animation-name: back; opacity: 0 }
+    @keyframes up { 0%, 34% { opacity: 1 } 36%, 70% { opacity: 0 } 72%, 100% { opacity: 1 } }
+    @keyframes off { 0%, 34% { opacity: 0 } 36%, 70% { opacity: 1 } 72%, 100% { opacity: 0 } }
+    @keyframes back { 0%, 70% { opacity: 0 } 72%, 96% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @keyframes ok { 0%, 34% { opacity: 1 } 36%, 96% { opacity: 0 } 98%, 100% { opacity: 1 } }
+    .ok { animation: ok 10s linear infinite }
+    @media (prefers-reduced-motion: reduce) { .move { display: none } .up, .off, .back, .ok { animation: none } .up, .ok { opacity: 0 } .off { opacity: 1 } }
   </style>
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e6edf3" stroke-opacity=".035"/></pattern>
@@ -30,20 +32,27 @@
   <text x="48" y="264" class="motto">I build systems that expect to fail,</text>
   <text x="48" y="294" class="motto">and keep running anyway.</text>
 
-  <path class="wire" d="M612 180H680"/>
-  <path class="wire" d="M776 180C815 180 805 96 844 96"/>
-  <path class="wire" d="M776 180C815 180 805 264 844 264"/>
+  <path class="wire" d="M615 112V158"/>
+  <path class="wire" d="M845 112V158"/>
+  <path class="wire" d="M615 202V248"/>
+  <path class="wire" d="M845 202V248"/>
   <g class="move">
-    <g class="dot"><circle r="4"><animateMotion dur="1.2s" repeatCount="indefinite" path="M612 180H680"/></circle><circle r="4"><animateMotion dur="1.2s" begin="-.6s" repeatCount="indefinite" path="M612 180H680"/></circle></g>
-    <g class="dot a"><circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite" path="M776 180C815 180 805 96 844 96"/></circle><circle r="4"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite" path="M776 180C815 180 805 96 844 96"/></circle></g>
-    <g class="dot b"><circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite" path="M776 180C815 180 805 264 844 264"/></circle><circle r="4"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite" path="M776 180C815 180 805 264 844 264"/></circle></g>
+    <g class="dot up"><circle r="4"><animateMotion dur="1.2s" begin="0s" repeatCount="indefinite" path="M615 112V158"/></circle><circle r="4"><animateMotion dur="1.2s" begin="-0.6s" repeatCount="indefinite" path="M615 112V158"/></circle></g>
+    <g class="dot"><circle r="4"><animateMotion dur="1.2s" begin="0s" repeatCount="indefinite" path="M845 112V158"/></circle><circle r="4"><animateMotion dur="1.2s" begin="-0.6s" repeatCount="indefinite" path="M845 112V158"/></circle></g>
+    <g class="dot"><circle r="4"><animateMotion dur="1.2s" begin="0s" repeatCount="indefinite" path="M615 202V248"/></circle><circle r="4"><animateMotion dur="1.2s" begin="-0.6s" repeatCount="indefinite" path="M615 202V248"/></circle></g>
+    <g class="dot"><circle r="4"><animateMotion dur="1.2s" begin="0s" repeatCount="indefinite" path="M845 202V248"/></circle><circle r="4"><animateMotion dur="1.2s" begin="-0.6s" repeatCount="indefinite" path="M845 202V248"/></circle></g>
   </g>
-  <rect class="box" x="540" y="158" width="72" height="44" rx="8"/><text class="mid" x="576" y="185">app</text>
-  <rect x="680" y="152" width="96" height="56" rx="8" fill="#10261a" stroke="#4ade80"/><text class="mid" x="728" y="185" style="fill:#4ade80">Setu</text>
-  <rect class="box" x="844" y="70" width="116" height="52" rx="8"/><text class="mid up" x="902" y="101">provider A</text>
-  <rect class="down" x="844" y="70" width="116" height="52" rx="8" fill="#2a1114" stroke="#f87171"/><text class="mid down" x="902" y="101" style="fill:#f87171">A is down</text>
-  <rect class="box" x="844" y="238" width="116" height="52" rx="8"/><text class="mid" x="902" y="269">provider B</text>
-  <rect class="b" x="844" y="238" width="116" height="52" rx="8" fill="none" stroke="#4ade80"/>
-  <text x="540" y="322" class="up">all systems running</text>
-  <text x="540" y="322" class="down" style="fill:#4ade80">A failed. B answers. Still running.</text>
+  <rect x="530" y="158" width="420" height="44" rx="8" fill="#10261a" stroke="#4ade80"/><text class="mid" x="740" y="185" style="fill:#4ade80">event bus</text>
+  <g class="move">
+    <g class="dot"><circle r="4"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M546 180H680"/></circle><circle r="4"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M546 180H680"/></circle></g>
+    <g class="dot"><circle r="4"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M800 180H934"/></circle><circle r="4"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M800 180H934"/></circle></g>
+  </g>
+  <rect class="box" x="550" y="62" width="130" height="50" rx="8"/><text class="mid up" x="615" y="92">sensors</text>
+  <rect class="box" x="780" y="62" width="130" height="50" rx="8"/><text class="mid" x="845" y="92">voice</text>
+  <rect class="box" x="550" y="248" width="130" height="50" rx="8"/><text class="mid" x="615" y="278">UI</text>
+  <rect class="box" x="780" y="248" width="130" height="50" rx="8"/><text class="mid" x="845" y="278">scheduling</text>
+  <rect class="off" x="550" y="62" width="130" height="50" rx="8" fill="#2a1114" stroke="#f87171"/><text class="mid off" x="615" y="92" style="fill:#f87171">offline</text>
+  <text x="530" y="334" class="ok">all services running</text>
+  <text x="530" y="334" class="off" style="fill:#f87171">sensors offline. Everything else keeps running.</text>
+  <text x="530" y="334" class="back" style="fill:#4ade80">sensors reconnected</text>
 </svg>
