@@ -1,4 +1,4 @@
-<img src="header.svg" width="100%" alt="Pannaga PS, backend engineer. Real-time, event-driven systems. I build systems that expect to fail, and keep running anyway.">
+<img src="banner.svg" width="100%" alt="Pannaga PS, backend engineer. Real-time, event-driven systems. I build systems that expect to fail, and keep running anyway.">
 
 <p align="center">
   <a href="https://pannagaperumal.netlify.app"><b>Portfolio</b></a> &nbsp;·&nbsp;
@@ -18,12 +18,28 @@ Sits between apps and AI providers, with failover, streaming and per-user budget
 **Result:** [8,979 replies completed in one run, each billed exactly once](https://github.com/Pannagaperumal/setu#results)<br>
 **Built with:** Go, PostgreSQL, Redis, NATS JetStream
 
+<details>
+<summary>Watch the Setu video</summary>
+<br>
+<a href="https://github.com/Pannagaperumal/setu/blob/main/docs/launch.mp4"><img src="https://raw.githubusercontent.com/Pannagaperumal/setu/main/docs/launch.gif" alt="Silent preview of the Setu video" width="100%"></a>
+
+[Full video with sound](https://github.com/Pannagaperumal/setu/blob/main/docs/launch.mp4)
+</details>
+
 ### [Suraksha](https://github.com/Pannagaperumal/Suraksha): trust layer for AI agents
 
 Checks what an AI agent wants to do, then allows it, blocks it or asks a person. If the API, database or policy engine is down, the action doesn't run.
 
 **Result:** [17 ms p50 and 34 ms p99 per check](https://github.com/Pannagaperumal/Suraksha#speed)<br>
 **Built with:** Python, FastAPI, PostgreSQL, OPA
+
+<details>
+<summary>Watch the Suraksha video</summary>
+<br>
+<a href="https://github.com/Pannagaperumal/Suraksha/blob/main/docs/launch.mp4"><img src="https://raw.githubusercontent.com/Pannagaperumal/Suraksha/main/docs/launch.gif" alt="Silent preview of the Suraksha video" width="100%"></a>
+
+[Full video with sound](https://github.com/Pannagaperumal/Suraksha/blob/main/docs/launch.mp4)
+</details>
 
 ### [Moxy](https://github.com/Pannagaperumal/moxy): scripting language for Go
 
@@ -32,7 +48,23 @@ Lets Go programs change their rules without a rebuild. The lexer, parser, compil
 **Result:** [the VM runs 2 to 7 times faster than its tree-walking interpreter](https://github.com/Pannagaperumal/moxy#speed)<br>
 **Built with:** Go, standard library only
 
+<details>
+<summary>Watch the Moxy video</summary>
+<br>
+<a href="https://github.com/Pannagaperumal/moxy/blob/master/docs/launch.mp4"><img src="https://raw.githubusercontent.com/Pannagaperumal/moxy/master/docs/launch.gif" alt="Silent preview of the Moxy video" width="100%"></a>
+
+[Full video with sound](https://github.com/Pannagaperumal/moxy/blob/master/docs/launch.mp4)
+</details>
+
 **Also built:** [Daksha](https://github.com/Pannagaperumal/Daksha-dev), a private document assistant that runs its AI models on your own computer. It can send its chat through Setu, and Setu can ask Suraksha who may use which model.
+
+<details>
+<summary>Watch the Daksha video</summary>
+<br>
+<a href="https://github.com/Pannagaperumal/Daksha-dev/blob/master/docs/launch.mp4"><img src="https://raw.githubusercontent.com/Pannagaperumal/Daksha-dev/master/docs/launch.gif" alt="Silent preview of the Daksha video" width="100%"></a>
+
+[Full video with sound](https://github.com/Pannagaperumal/Daksha-dev/blob/master/docs/launch.mp4)
+</details>
 
 ## How I work
 
