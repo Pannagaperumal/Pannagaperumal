@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-label="Pannaga PS, backend engineer. I build systems that expect to fail, and keep running anyway. Animation: provider A goes down and Setu sends the requests to provider B.">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; fill: #8b95a5; font-size: 15px }
+    .name { font: 800 60px -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #e6edf3; letter-spacing: -1.5px }
+    .role { font: 400 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #e6edf3 }
+    .motto { font: 600 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #4ade80 }
+    .box { fill: #0d121b; stroke: #2b3646 }
+    .mid { text-anchor: middle; fill: #e6edf3 }
+    .wire { fill: none; stroke: #2b3646; stroke-width: 2 }
+    .dot { fill: #4ade80 }
+    .a, .b, .down, .up { animation: 9s linear infinite }
+    .a { animation-name: a } .b { animation-name: b; opacity: 0 }
+    .down { animation-name: b; opacity: 0 } .up { animation-name: a }
+    @keyframes a { 0%, 36% { opacity: 1 } 38%, 94% { opacity: 0 } 97%, 100% { opacity: 1 } }
+    @keyframes b { 0%, 36% { opacity: 0 } 38%, 94% { opacity: 1 } 97%, 100% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { .move { display: none } .a, .b, .down, .up { animation: none } .up { opacity: 0 } .down, .b { opacity: 1 } }
+  </style>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e6edf3" stroke-opacity=".035"/></pattern>
+    <radialGradient id="glow" cx="15%" cy="0%" r="75%"><stop offset="0" stop-color="#4ade80" stop-opacity=".13"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1000" height="360" rx="14" fill="#05070a"/>
+  <rect width="1000" height="360" rx="14" fill="url(#grid)"/>
+  <rect width="1000" height="360" rx="14" fill="url(#glow)"/>
+
+  <circle cx="53" cy="55" r="5" class="dot"/><text x="68" y="60">pannaga@systems</text>
+  <text x="46" y="138" class="name">Pannaga PS</text>
+  <text x="48" y="182" class="role">Backend engineer</text>
+  <text x="48" y="210" class="role">Real-time, event-driven systems</text>
+  <text x="48" y="264" class="motto">I build systems that expect to fail,</text>
+  <text x="48" y="294" class="motto">and keep running anyway.</text>
+
+  <path class="wire" d="M612 180H680"/>
+  <path class="wire" d="M776 180C815 180 805 96 844 96"/>
+  <path class="wire" d="M776 180C815 180 805 264 844 264"/>
+  <g class="move">
+    <g class="dot"><circle r="4"><animateMotion dur="1.2s" repeatCount="indefinite" path="M612 180H680"/></circle><circle r="4"><animateMotion dur="1.2s" begin="-.6s" repeatCount="indefinite" path="M612 180H680"/></circle></g>
+    <g class="dot a"><circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite" path="M776 180C815 180 805 96 844 96"/></circle><circle r="4"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite" path="M776 180C815 180 805 96 844 96"/></circle></g>
+    <g class="dot b"><circle r="4"><animateMotion dur="1.4s" repeatCount="indefinite" path="M776 180C815 180 805 264 844 264"/></circle><circle r="4"><animateMotion dur="1.4s" begin="-.7s" repeatCount="indefinite" path="M776 180C815 180 805 264 844 264"/></circle></g>
+  </g>
+  <rect class="box" x="540" y="158" width="72" height="44" rx="8"/><text class="mid" x="576" y="185">app</text>
+  <rect x="680" y="152" width="96" height="56" rx="8" fill="#10261a" stroke="#4ade80"/><text class="mid" x="728" y="185" style="fill:#4ade80">Setu</text>
+  <rect class="box" x="844" y="70" width="116" height="52" rx="8"/><text class="mid up" x="902" y="101">provider A</text>
+  <rect class="down" x="844" y="70" width="116" height="52" rx="8" fill="#2a1114" stroke="#f87171"/><text class="mid down" x="902" y="101" style="fill:#f87171">A is down</text>
+  <rect class="box" x="844" y="238" width="116" height="52" rx="8"/><text class="mid" x="902" y="269">provider B</text>
+  <rect class="b" x="844" y="238" width="116" height="52" rx="8" fill="none" stroke="#4ade80"/>
+  <text x="540" y="322" class="up">all systems running</text>
+  <text x="540" y="322" class="down" style="fill:#4ade80">A failed. B answers. Still running.</text>
+</svg>
